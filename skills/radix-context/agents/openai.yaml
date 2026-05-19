@@ -1,0 +1,4 @@
+interface:
+  display_name: "Radix Context"
+  short_description: "Deep Radix, Scrypto, and Effect refs"
+  default_prompt: "Use $radix-context to guide this Radix dApp or Scrypto implementation."

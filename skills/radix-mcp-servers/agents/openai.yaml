@@ -1,0 +1,4 @@
+interface:
+  display_name: "Radix MCP Servers"
+  short_description: "Choose and wire Radix MCP servers"
+  default_prompt: "Use $radix-mcp-servers to choose and configure the right Radix MCP server for this task."

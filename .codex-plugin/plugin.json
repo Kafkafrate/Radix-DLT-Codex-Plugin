@@ -1,0 +1,43 @@
+{
+  "name": "radix",
+  "version": "0.2.0",
+  "description": "Radix DLT plugin with protocol references, radix-web3.js package guidance, agent transaction workflows, RAP, rdx-cli, and curated MCP server configs.",
+  "author": {
+    "name": "Vlad (@kafkafrate, based on skills by @xStelea)",
+    "url": "https://github.com/Kafkafrate/Radix-DLT-Codex-Plugin"
+  },
+  "license": "MIT",
+  "keywords": [
+    "radix",
+    "radix-dlt",
+    "scrypto",
+    "web3",
+    "mcp",
+    "gateway",
+    "transactions",
+    "wallet",
+    "effect",
+    "rdx-cli",
+    "rap",
+    "subintents"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Radix",
+    "shortDescription": "Radix protocol, SDK, agent workflows, and MCP guidance",
+    "longDescription": "Bring Radix DLT guidance into Codex with deep protocol references, package-level guidance for the radix-web3.js monorepo, rdx-cli and RAP agent transaction workflows, subintent playbooks, and bundled MCP support for Astrolescent and SBOR EZ Mode on the official Radix network.",
+    "developerName": "Vlad (@kafkafrate, based on skills by @xStelea)",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Help me build on Radix DLT, choose the right radix-web3.js package, orchestrate an rdx-cli/RAP transaction workflow, or use Astrolescent or SBOR EZ Mode."
+    ],
+    "composerIcon": "./assets/radix-dlt.svg",
+    "logo": "./assets/radix-dlt.svg",
+    "brandColor": "#052CC0"
+  }
+}

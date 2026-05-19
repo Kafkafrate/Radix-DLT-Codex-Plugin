@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "astrolescent": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.astrolescent.com/sse"],
+      "note": "Remote Astrolescent MCP server for ASTRL price, swap quotes, and staking APY data on Radix DLT. Uses Astrolescent's documented SSE endpoint with non-interactive npx install."
+    },
+    "sbor-ez-mode": {
+      "command": "npx",
+      "args": ["-y", "sbor-ez-mode-mcp-server"],
+      "note": "Third-party Radix MCP server from awesome-radix-mcp-servers. Exposes schema generation for Radix package addresses."
+    }
+  }
+}

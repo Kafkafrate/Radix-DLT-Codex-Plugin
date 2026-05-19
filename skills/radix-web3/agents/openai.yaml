@@ -1,0 +1,4 @@
+interface:
+  display_name: "Radix Web3.js"
+  short_description: "Radix TypeScript SDK package guide"
+  default_prompt: "Use $radix-web3 to implement or debug this Radix TypeScript integration."

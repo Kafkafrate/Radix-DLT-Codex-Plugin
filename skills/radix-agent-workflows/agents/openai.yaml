@@ -1,0 +1,5 @@
+name: Radix Agent Workflows
+version: 0.1.0
+models:
+  - '*'
+default_prompt: "Use $radix-agent-workflows to coordinate this Radix rdx-cli, RAP, subintent, signed partial transaction, or non-custodial signing workflow."
