@@ -1,5 +1,7 @@
 # Radix DLT Codex Plugin
 
+![Radix DLT plugin for Codex](assets/radix-dlt-plugin-for-codex.png)
+
 This repository is a Codex plugin bundle for Radix DLT builders. It packages protocol references, SDK/package guidance, agent transaction workflow guidance, and curated MCP server configuration.
 
 The plugin builds on material from:
