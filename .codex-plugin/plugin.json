@@ -1,7 +1,7 @@
 {
   "name": "radix",
-  "version": "0.2.0",
-  "description": "Radix DLT plugin with protocol references, radix-web3.js package guidance, agent transaction workflows, RAP, rdx-cli, and curated MCP server configs.",
+  "version": "0.2.1",
+  "description": "Radix DLT plugin with protocol references, radix-web3.js package guidance, agent transaction workflows, RAP, rdx-cli, x402 payment flows, and curated MCP server configs.",
   "author": {
     "name": "Vlad (@kafkafrate, based on skills by @xStelea)",
     "url": "https://github.com/Kafkafrate/Radix-DLT-Codex-Plugin"
@@ -19,14 +19,16 @@
     "effect",
     "rdx-cli",
     "rap",
-    "subintents"
+    "subintents",
+    "x402",
+    "payments"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Radix",
     "shortDescription": "Radix protocol, SDK, agent workflows, and MCP guidance",
-    "longDescription": "Bring Radix DLT guidance into Codex with deep protocol references, package-level guidance for the radix-web3.js monorepo, rdx-cli and RAP agent transaction workflows, subintent playbooks, and bundled MCP support for Astrolescent and SBOR EZ Mode on the official Radix network.",
+    "longDescription": "Bring Radix DLT guidance into Codex with deep protocol references, package-level guidance for the radix-web3.js monorepo, rdx-cli and RAP agent transaction workflows, standalone subintent and x402 sponsored payment playbooks, and bundled MCP support for Astrolescent and SBOR EZ Mode on the official Radix network.",
     "developerName": "Vlad (@kafkafrate, based on skills by @xStelea)",
     "category": "Coding",
     "capabilities": [
@@ -34,7 +36,7 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Help me build on Radix DLT, choose the right radix-web3.js package, orchestrate an rdx-cli/RAP transaction workflow, or use Astrolescent or SBOR EZ Mode."
+      "Help me build on Radix DLT, choose the right radix-web3.js package, orchestrate an rdx-cli/RAP/x402 transaction workflow, or use Astrolescent or SBOR EZ Mode."
     ],
     "composerIcon": "./assets/radix-dlt.svg",
     "logo": "./assets/radix-dlt.svg",

@@ -10,7 +10,7 @@ The plugin builds on material from:
 - `xstelea/radix-web3.js`
 - `xstelea/awesome-radix-mcp-servers`
 
-It also packages the newer `rdx-cli` and Radix Agent Protocol material from `xstelea/radix-web3.js` for non-custodial agent transaction workflows.
+It also packages the newer `rdx-cli`, Radix Agent Protocol, standalone Subintent, and x402-style payment flow material from `xstelea/radix-web3.js` for non-custodial agent transaction workflows.
 
 ## Included Skills
 
@@ -19,7 +19,7 @@ It also packages the newer `rdx-cli` and Radix Agent Protocol material from `xst
 - `radix-web3`
   - package-level guidance for the `radix-web3.js` monorepo
 - `radix-agent-workflows`
-  - `rdx-cli`, RAP, Transaction Manifest V2, subintent, signed partial transaction, notarization, submission, and status workflow guidance
+  - `rdx-cli`, RAP, Transaction Manifest V2, standalone Subintent, x402-style payment, signed partial transaction, notarization, submission, and status workflow guidance
 - `radix-mcp-servers`
   - Radix MCP server selection and configuration guidance
 

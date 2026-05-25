@@ -1,6 +1,6 @@
 ---
 name: radix-web3
-description: Guide for the `radix-web3.js` ecosystem. Use when implementing or debugging Radix integrations in JavaScript or TypeScript, including rdx-cli package usage, transaction submission, address derivation, wallet connection, Gateway queries, Effect-based transaction streaming, tx-tool helpers, SBOR helper usage, RAP, or agent-wallet wiring around the Radix SDK packages.
+description: Guide for the `radix-web3.js` ecosystem. Use when implementing or debugging Radix integrations in JavaScript or TypeScript, including rdx-cli package usage, x402-style payment flows, transaction submission, address derivation, wallet connection, Gateway queries, Effect-based transaction streaming, tx-tool helpers, SBOR helper usage, RAP, or agent-wallet wiring around the Radix SDK packages.
 ---
 
 Use `references/package-map.md` first. It maps user intent to the right package, npm name, source directory, and reference file.
@@ -8,7 +8,8 @@ Use `references/package-map.md` first. It maps user intent to the right package,
 ## Package Routing
 
 - For end-to-end client setup, keypairs, account derivation, or manifest helpers, load `references/source-readme.md` and `references/core-readme.md`.
-- For `rdx-cli`, RAP, Transaction Manifest V2 workflow files, signing request handoffs, notarization, submission, or status tracking, load `references/cli-readme.md` and `references/rap-v1.md`, then pair with `radix-agent-workflows`.
+- For `rdx-cli`, RAP, Transaction Manifest V2 workflow files, standalone Subintent commands, signing request handoffs, notarization, submission, or status tracking, load `references/cli-readme.md`, `references/cli-context.md`, and `references/rap-v1.md`, then pair with `radix-agent-workflows`.
+- For x402-style Radix payment implementations, protected resources, facilitators, payment middleware, or sponsored Subintent settlement, load `references/x402-radix-reference-design.md`, then pair with `radix-agent-workflows`.
 - For wallet connection, Radix Connect relay, deeplinks, or QR-style handoff flows, load `references/connect-readme.md`.
 - For Effect-based Gateway work, tagged errors, balance helpers, entity lookups, ROLA helpers, or KVS access, load `references/gateway-readme.md` and `references/package-map.md`.
 - For streaming confirmed transactions, load `references/transaction-stream-readme.md`.

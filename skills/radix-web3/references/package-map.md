@@ -13,7 +13,8 @@ This file is a generated summary based on the current `xstelea/radix-web3.js` mo
 
 | Task | Package | Source Dir | Primary References |
 | --- | --- | --- | --- |
-| Agent-first transaction workflows, Manifest V2 preparation, signing requests, notarization, submission, status polling | `rdx-cli` | `packages/cli` | `cli-readme.md`, `rap-v1.md`, `radix-agent-workflows` |
+| Agent-first transaction workflows, Manifest V2 preparation, standalone Subintent preparation/build, signing requests, notarization, submission, status polling | `rdx-cli` | `packages/cli` | `cli-readme.md`, `cli-context.md`, `rap-v1.md`, `radix-agent-workflows` |
+| x402-style protected resource payments, payer-signed Subintents, sponsored facilitator settlement | example package | `examples/x402` | `x402-radix-reference-design.md`, `radix-agent-workflows` |
 | General Radix client setup, account derivation, keypairs, manifest helpers | `radix-web3.js` | `packages/core` | `source-readme.md`, `core-readme.md` |
 | Wallet connection, relay transport, deep links, request/response flow | `radix-connect` | `packages/connect` | `connect-readme.md` |
 | Effect-based Gateway access, ROLA helpers, entity and balance queries | `@radix-effects/gateway` | `packages/gateway` | `gateway-readme.md` |
@@ -28,12 +29,12 @@ This file is a generated summary based on the current `xstelea/radix-web3.js` mo
 
 | Package | Version | Notes |
 | --- | ---: | --- |
-| `rdx-cli` | `0.1.0` | CLI binary `rdx`; depends on Effect, Gateway helpers, shared helpers, Noble crypto, and `@steleaio/radix-engine-toolkit`. |
+| `rdx-cli` | `0.2.0` | CLI binary `rdx`; adds standalone Subintent prepare/build commands for signed partial transaction workflows and Radix x402-style payment flows. |
 | `radix-web3.js` | `0.6.0` | Core client package. |
 | `radix-connect` | `0.3.0` | Relay/deeplink transport and wallet connection helpers. |
 | `@radix-effects/gateway` | `0.6.0` | Effect Gateway API layer. |
 | `@radix-effects/transaction-stream` | `0.1.7` | Effect stream for confirmed transaction ingestion. |
-| `@radix-effects/tx-tool` | `0.1.1` | Transaction and manifest helper package. |
+| `@radix-effects/tx-tool` | `0.2.0` | Transaction, manifest, and signed partial transaction inspection helper package. |
 | `radix-agent-toolkit` | `0.1.8` | GOAT plugin/toolkit package. |
 | `sbor-ez-mode` | `0.2.0` | SBOR schema/value helper package. |
 | `@radix-effects/shared` | `0.0.1` | Shared internals. |
@@ -42,11 +43,17 @@ This file is a generated summary based on the current `xstelea/radix-web3.js` mo
 
 ### `rdx-cli`
 
-- Purpose: agent-first CLI for Radix Transaction Manifest V2 workflows.
-- Install with `npm install -g rdx-cli`; ask the CLI for agent context with `rdx llm`.
+- Purpose: agent-first CLI for Radix Transaction Manifest V2 workflows, including standalone Subintent workflows.
+- Install with `npm install -g rdx-cli@0.2.0`; ask the CLI for agent context with `rdx llm`.
 - Handles preparation, inspection, signing request generation, signature import, notarization, submission, and status observation.
-- Current upstream scope: one root transaction intent, direct child subintents, Manifest V2, Ed25519 workflow signing files, and out-of-band signing.
+- Current upstream scope: one root transaction intent, direct child subintents, standalone root Subintent preparation/build, Manifest V2, Ed25519 workflow signing files, and out-of-band signing.
 - It does not store private keys, pair to consumer wallets, or provide a high-level mobile wallet UX.
+- Standalone Subintent flow:
+  - `rdx subintent prepare --manifest <subintent.rtm> --header <subintent-header.json> --root-manifest <preview-root.rtm>`
+  - or `rdx subintent prepare ... --no-preview` when preview is explicitly skipped
+  - `rdx subintent build --prepared <prepared-subintent.json> --signature <signature-file.json>`
+  - output includes signed partial transaction hex for facilitators or parent workflows.
+- A preview root manifest must contain exactly one `<subintentHash>` placeholder.
 - Source exports from `packages/cli/src/index.ts` include:
   - `accountReads`
   - `artifacts`
@@ -61,8 +68,19 @@ This file is a generated summary based on the current `xstelea/radix-web3.js` mo
   - `signingRequests`
   - `status`
   - `submit`
+  - `subintent`
   - `subintentAssembly`
   - `templates`
+
+### x402 Radix Reference
+
+- Source: `examples/x402`.
+- Purpose: demonstrate protected HTTP resources paid with Radix Transaction Manifest V2 sponsored payment flows.
+- The payer constructs and signs a payment Subintent from structured payment requirements.
+- The facilitator validates the signed partial transaction, wraps it in a root transaction, pays fees, submits, and waits for settlement.
+- The authoritative retry payload is the signed partial transaction. Do not trust payer metadata supplied separately in HTTP JSON.
+- The protected resource should be released only after Gateway `CommittedSuccess`, not merely after transaction submission.
+- The upstream reference resource is `https://x402-radix-reference.xstelea.workers.dev/protected/reference.md`.
 
 ### RAP V1
 
@@ -146,6 +164,7 @@ This file is a generated summary based on the current `xstelea/radix-web3.js` mo
   - `createTransactionIntentV2`
   - `epoch`
   - `intentHash`
+  - `inspectSignedPartialTransaction`
   - `notaryKeyPair`
   - `previewTransaction`
   - `staticallyAnalyzeManifest`
@@ -190,6 +209,6 @@ This file is a generated summary based on the current `xstelea/radix-web3.js` mo
 
 ## Cross-Skill Guidance
 
-- Use `radix-agent-workflows` for rdx-cli, RAP, signed partial transactions, subintent claim flows, notarization, submission, and non-custodial agent signing handoffs.
+- Use `radix-agent-workflows` for rdx-cli, RAP, standalone Subintent workflows, x402-style payment flows, signed partial transactions, subintent claim flows, notarization, submission, and non-custodial agent signing handoffs.
 - Use `radix-web3` for package choice, entrypoints, and code-level SDK guidance.
 - Use `radix-context` for manifest semantics, SBOR details, Gateway behavior, Scrypto, and other protocol rules.
